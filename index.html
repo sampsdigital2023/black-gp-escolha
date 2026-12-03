@@ -63,7 +63,28 @@
   .tag::before{content:"";width:7px;height:7px;border-radius:50%;background:#0a1530;animation:blink 1.4s infinite}
   @keyframes blink{50%{opacity:.25}}
 
-  .head{text-align:center;padding:34px 24px 10px}
+  /* card de notificação (conversa com o e-mail/criativo "Se o edital saísse amanhã") */
+  .notif{
+    display:flex;align-items:center;gap:14px;text-align:left;
+    max-width:460px;margin:0 auto 22px;padding:12px 16px;
+    background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:14px;
+  }
+  .d1{flex:none;width:56px;border-radius:8px;background:#fff;overflow:hidden;text-align:center;animation:glow 1.8s ease-in-out infinite}
+  .d1 small{display:block;background:#dc2626;color:#fff;font-size:9px;font-weight:700;letter-spacing:.08em;padding:3px 0}
+  .d1 b{display:block;font-family:Oswald,sans-serif;font-size:24px;line-height:30px;color:#0a1530}
+  @keyframes glow{50%{box-shadow:0 0 0 4px rgba(255,213,74,.35)}}
+  .notif .lbl{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#ff6b6b}
+  .notif .lbl::before{content:"● ";animation:blink 1.4s infinite}
+  .notif strong{display:block;font-size:16px;line-height:1.25;margin-top:2px}
+  .notif span{display:block;font-size:12px;color:var(--gold);margin-top:3px}
+  .prog{height:5px;border-radius:9px;background:rgba(255,255,255,.1);margin-top:8px;overflow:hidden}
+  .prog i{display:block;height:100%;width:86%;background:var(--red);border-radius:9px;animation:fill 3.2s ease-out infinite}
+  @keyframes fill{0%{width:8%}70%,100%{width:86%}}
+
+  .urg{text-align:center;padding:0 24px 18px;font-size:15px;color:var(--text)}
+  .urg b{color:var(--red)}
+
+  .head{text-align:center;padding:30px 24px 10px}
   .head h1{
     font-family:Oswald,sans-serif;font-weight:700;text-transform:uppercase;
     font-size:clamp(28px,5vw,44px);line-height:1.05;letter-spacing:.01em;
@@ -125,12 +146,21 @@
 <main class="modal" role="dialog" aria-labelledby="titulo">
   <div class="bar">
     <div class="brand">GP CONCURSOS <span>· ÁREA FISCAL</span></div>
-    <div class="tag">Editais previstos</div>
+    <div class="tag">Cursos Regulares 2027</div>
   </div>
 
   <header class="head">
+    <div class="notif" aria-label="Se o edital saísse amanhã, você estaria preparado?">
+      <div class="d1" aria-hidden="true"><small>AMANHÃ</small><b>D-1</b></div>
+      <div style="flex:1">
+        <div class="lbl">Notificação</div>
+        <strong>Edital publicado. Você estaria preparado?</strong>
+        <span>AFO · Contabilidade Pública · Contabilidade Geral</span>
+        <div class="prog" aria-hidden="true"><i></i></div>
+      </div>
+    </div>
     <h1 id="titulo">Não espere o edital. <em>Escolha sua disciplina.</em></h1>
-    <p>Comece agora o seu <strong>Curso Regular 2027</strong> com o <strong>Prof. Dr. Giovanni Pacelli</strong> e chegue na frente quando o edital sair.</p>
+    <p>Não basta estudar: é preciso saber <strong>o que</strong>, <strong>como</strong> e <strong>onde</strong> concentrar seus esforços. Comece hoje o seu <strong>Curso Regular 2027</strong> com o <strong>Prof. Dr. Giovanni Pacelli</strong> e chegue pronto quando o edital sair.</p>
   </header>
 
   <section class="grid">
@@ -148,7 +178,7 @@
         <li>Atualizado: MTO 2027 e PPA 2024-2027</li>
       </ul>
       <a class="btn" href="https://www.giovannipacelli.com.br/comprar-curso/62/curso-regular-de-afo-2027-videos-e-pdf">
-        Escolher AFO
+        Começar AFO
         <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
     </article>
@@ -167,7 +197,7 @@
         <li>Atualizado: MCASP 11ª ed. e NBC TSP</li>
       </ul>
       <a class="btn" href="https://www.giovannipacelli.com.br/comprar-curso/63/curso-regular-de-contabilidade-publica-2027-videos-e-pdf">
-        Escolher Cont. Pública
+        Começar Cont. Pública
         <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
     </article>
@@ -186,14 +216,16 @@
         <li>Inclui Contabilidade de Custos</li>
       </ul>
       <a class="btn" href="https://www.giovannipacelli.com.br/comprar-curso/64/curso-regular-de-contabilidade-geral-abordagem-integrada-2027-videos-e-pdf">
-        Escolher Cont. Geral
+        Começar Cont. Geral
         <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
     </article>
   </section>
 
+  <p class="urg">Quem começa antes do edital <b>não corre atrás: só revisa.</b></p>
+
   <footer class="foot">
-    <span><b>Prof. Dr. Giovanni Pacelli</b> · Auditor Federal · 8 livros pela Juspodivm</span>
+    <span><b>Prof. Dr. Giovanni Pacelli</b> · Auditor Federal da CGU · 8 livros pela Juspodivm</span>
     <span>Vídeos + PDFs atualizados para 2027</span>
   </footer>
 </main>
